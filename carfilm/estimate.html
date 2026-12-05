@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見積もり | [屋号]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#2E2520;--sub:#5C4F45;--line:#DCCBB8;--bg:#FBF6EF;--accent:#C4531A;--accent-ink:#A8461A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Zen Kaku Gothic New',sans-serif}
+a{color:var(--ink)}a:hover{opacity:.7}
+.en{font-family:'Plus Jakarta Sans',sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.head{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding-top:20px}
+.head h2{margin:0;font-size:28px;font-weight:700}
+h3{margin:0;font-size:16px;font-weight:700}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(var(--min,180px),1fr))}
+.opt{text-align:left;background:#fff;border:1px solid var(--line);outline:1px solid transparent;border-radius:16px;padding:18px;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.opt[aria-pressed="true"]{border-color:var(--accent);outline-color:var(--accent);background:#FFF4EA}
+.opt.dashed{border-style:dashed;border-color:var(--accent)}
+.opt small{font-size:12px;color:var(--sub)}
+.price{font-size:12px;font-family:'Plus Jakarta Sans',sans-serif}
+.tile{display:flex;flex-direction:column;gap:8px}
+.ph{aspect-ratio:4/3;border-radius:12px;background:#EFE3D3;position:relative;display:flex;align-items:center;justify-content:center;color:#6E5F52;font-size:11px}
+.ph .n{position:absolute;top:8px;left:8px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.ph.req{background:none;border:2px dashed var(--accent);color:var(--accent-ink);flex-direction:column;gap:2px}
+input,textarea{font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+label{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.map{width:100%;height:420px;border:0;border-radius:24px;display:block;background:#EFE3D3}
+aside{position:sticky;top:24px}
+@media (max-width:700px){.wrap{padding:0 20px}h1{font-size:52px!important}aside{position:static}}
+</style>
+</head>
+<body>
+
+<header class="en" style="padding: 28px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
+<a href="index.html" style="font-size: 26px; font-weight: 600; letter-spacing: 0.12em; text-decoration: none">[屋号]</a>
+<nav style="display: flex; gap: 32px; flex-wrap: wrap; font-size: 14px; letter-spacing: 0.08em">
+<a href="index.html#works" style="text-decoration: none">WORKS</a>
+<a href="index.html#plans" style="text-decoration: none">PLAN</a>
+<a href="index.html" style="text-decoration: none">TOP</a>
+</nav>
+</header>
+
+<section class="wrap" style="padding-top: 64px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 16px">
+<div class="en" style="font-size: 14px; letter-spacing: 0.08em">ESTIMATE</div>
+<h1 class="en" style="margin: 0; font-size: 88px; line-height: 1; font-weight: 700; letter-spacing: -0.01em">GET A QUOTE.</h1>
+<p style="margin: 0; font-size: 16px; color: var(--sub)">プランと条件を選ぶと、料金が自動で計算されます。車種や希望日などの詳細は、次のステップで入力します。</p>
+</section>
+
+<div class="wrap" style="padding-bottom: 140px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<main style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 80px">
+
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div class="head"><span style="font-size: 12px">(01)</span><h2 class="en">PLAN</h2><span style="font-size: 13px">プランを選ぶ</span></div>
+<div class="grid" id="plans" style="--min: 230px; gap: 16px"></div>
+<div style="background: #fff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="en" style="font-size: 12px; letter-spacing: 0.08em">SCENE LIST</span><h3 id="planTitle" style="font-size: 22px"></h3><span id="planCaption" style="font-size: 14px; color: var(--sub)"></span></div>
+<div id="legend" style="display: flex; gap: 20px; font-size: 13px; flex-wrap: wrap"></div>
+</div>
+<div class="grid" id="scenes" style="--min: 130px; gap: 14px"></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div class="head"><span style="font-size: 12px">(02)</span><h2 class="en">SETTING</h2><span style="font-size: 13px">詳細設定</span></div>
+<h3>ムード</h3><div class="grid" id="moods" style="--min: 220px"></div>
+<h3>色編集</h3><div class="grid" id="colors" style="--min: 220px"></div>
+<h3>時間指定</h3><div class="grid" id="times" style="--min: 170px"></div>
+
+<h3>撮影スポット <span style="font-size: 13px; font-weight: 400; color: var(--sub)">候補から選ぶと地図と出張費が切り替わります</span></h3>
+<iframe id="map" class="map" title="撮影スポットの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="grid" id="spots" style="--min: 220px"></div>
+<div id="reqBox" hidden style="background: #fff; border: 1px solid var(--accent); border-radius: 16px; padding: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label>希望の場所・イメージ<input id="reqPlace" type="text" placeholder="例：〇〇海岸／夜の高架下っぽい所"></label>
+<label>拠点からのおおよその距離（km）<input id="reqKm" type="number" min="0" inputmode="numeric" placeholder="例：40"></label>
+<button type="button" id="reqShow" class="opt" style="grid-column: 1 / -1; align-items: center; min-height: 48px">入力した場所を地図で確認する</button>
+<p style="margin: 0; font-size: 12px; color: var(--sub); line-height: 1.7; grid-column: 1 / -1">距離が分からなければ空欄でOK。場所を確認して出張費をお知らせします。</p>
+</div>
+<p style="margin: 0; font-size: 12px; color: var(--sub)">出張費：20kmまで ¥2,000、以降 1kmごとに +¥100（150km超は別途お見積もり）。候補地の距離は拠点からの目安です。</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div class="head"><span style="font-size: 12px">(03)</span><h2 class="en">OPTION</h2><span style="font-size: 13px">オプション</span></div>
+<h3>写真枚数</h3><div class="grid" id="photos" style="--min: 170px"></div>
+<h3>追加オプション <span style="font-size: 13px; font-weight: 400; color: var(--sub)">（複数選択可）</span></h3><div class="grid" id="opts" style="--min: 220px"></div>
+</section>
+</main>
+
+<aside style="flex: 1 1 320px; min-width: 0; background: var(--ink); color: #fff; padding: 36px; border-radius: 24px; display: flex; flex-direction: column; gap: 18px">
+<div class="en" style="font-size: 14px; letter-spacing: 0.08em">YOUR ESTIMATE</div>
+<div id="lines" style="display: flex; flex-direction: column; gap: 12px; font-size: 13px"></div>
+<div style="border-top: 1px solid #6B5A4E; padding-top: 18px; display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 13px">合計（税込）</span><span id="total" class="en" style="font-size: 42px; font-weight: 700"></span>
+</div>
+<div id="meta" style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--line)"></div>
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; background: var(--accent); color: #fff; padding: 18px 24px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none">次へ：詳細を入力<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h19M14 1l5 5-5 5"></path></svg></a>
+<p style="margin: 0; font-size: 12px; color: var(--line); line-height: 1.8">次のステップで車種・希望日・お好みシーンの内容などを入力します。表示金額は目安です。</p>
+</aside>
+</div>
+
+<footer style="background: var(--ink); color: #fff"><div class="wrap" style="padding-top: 40px; padding-bottom: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 12px"><span class="en" style="font-size: 20px; font-weight: 600; letter-spacing: 0.12em">[屋号]</span><span style="color: var(--line)">© [屋号]</span></div></footer>
+
+<script>
+// shortcut: 料金・納期・拘束時間・候補地はすべて仮の値、運用が決まったら差し替える
+const BASE = { name: '[拠点]', lat: 34.7025, lng: 135.4959 }; // 仮：大阪駅
+const PLANS = [
+  { id: 'std', en: 'STANDARD', name: 'スタンダード', price: 20000, scenes: '基本10シーン＋お好み2シーン', deliver: '約1週間', hours: '約1.5時間', req: 2 },
+  { id: 'cus', en: 'CUSTOMIZE', name: 'カスタマイズ', price: 25000, scenes: '基本10シーン＋お好み4シーン', deliver: '約1週間', hours: '約2時間', req: 4 },
+  { id: 'full', en: 'FULL CUSTOMIZE', name: 'フルカスタマイズ', price: 30000, scenes: '事前相談で構成からつくる', deliver: '約2週間', hours: '約3時間', req: 0 }
+];
+const CAPTIONS = {
+  std: '決まった10シーンを撮影。さらに「ここも撮ってほしい」を2つまで追加できます。',
+  cus: 'スタンダードの内容に、お好みシーンを2つプラス。全部で14シーンです。',
+  full: 'シーンの数も内容も自由。作りたいイメージを相談して、構成から一緒に組み立てます。'
+};
+const BASE_SCENES = [['フロント斜め','王道の顔つきカット'],['リア斜め','後ろ姿のシルエット'],['真横','プロポーション全体'],['ホイール','足まわりのアップ'],['ヘッドライト','表情の決め手'],['テールライト','点灯させて印象的に'],['インテリア','運転席からの眺め'],['エンブレム','ディテールの寄り'],['走行シーン','流れる景色と一緒に'],['オーナーと愛車','人が入った一枚']];
+const FULL_STEPS = [['STEP 1','ヒアリング','好きな映像・雰囲気・使い道を聞かせてください。'],['STEP 2','構成づくり','シーン構成と撮影プランを一緒に組み立てます。'],['STEP 3','撮影・編集','決めた構成で撮影し、イメージどおりに仕上げます。']];
+const MOODS = [{ id: 'cine', name: 'シネマティック', note: '映画のような色と間で、ドラマチックに' }, { id: 'real', name: 'リアル', note: '見たままの雰囲気を、自然体で' }];
+const COLORS = [{ id: 'on', name: '色編集あり', note: 'ムードに合わせて色味を作り込む', add: 3000 }, { id: 'off', name: '色編集なし', note: '明るさ補正のみの自然な色', add: 0 }];
+const TIMES = [{ id: 'any', name: '指定なし', note: '日程に合わせておまかせ', add: 0 }, { id: 'day', name: '日中', note: '色がきれいに出る', add: 0 }, { id: 'magic', name: 'マジックアワー', note: '朝焼け・夕焼け', add: 3000 }, { id: 'night', name: '夜', note: 'ライト・街明かり', add: 3000 }];
+const SPOTS = [
+  { id: 'A', name: '例：舞洲（港・工業地帯）', short: '舞洲', note: '無機質な背景でクールに', lat: 34.6600, lng: 135.4000 },
+  { id: 'B', name: '例：淀川河川敷', short: '淀川河川敷', note: '広い空と自然光で開放的に', lat: 34.7210, lng: 135.4810 },
+  { id: 'C', name: '例：須磨海岸', short: '須磨海岸', note: '海を背景に走行・停車カット', lat: 34.6400, lng: 135.1230 },
+  { id: 'D', name: '例：六甲山（夜景）', short: '六甲山', note: '街明かりと一緒にナイトカット', lat: 34.7600, lng: 135.2440 },
+  { id: 'E', name: '例：信貴生駒スカイライン', short: '生駒', note: 'カーブを使った走りのカット', lat: 34.6780, lng: 135.6780 }
+];
+const PHOTOS = [{ id: 'p0', name: '標準（[枚数]枚）', add: 0 }, { id: 'p10', name: '+10枚', add: 3000 }, { id: 'p20', name: '+20枚', add: 5000 }];
+const OPTS = [{ id: 'pan', name: '流し撮り', note: '背景が流れるスピード感のある写真', add: 5000 }, { id: 'same', name: '当日納品', note: '撮影当日にデータをお渡し', add: 10000 }];
+
+const yen = (n) => '¥' + n.toLocaleString('ja-JP');
+const plus = (n) => (n ? '+' + yen(n) : '追加料金なし');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// shortcut: 直線距離×1.3を道のり目安にしている。正確な道のりが要るなら Google Distance Matrix API（要APIキー）に替える
+function roadKm(a, b) {
+  const R = 6371, rad = Math.PI / 180;
+  const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lng - a.lng) * rad / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.3);
+}
+const travelFee = (km) => (km > 150 ? null : km <= 20 ? 2000 : 2000 + Math.round(km - 20) * 100);
+SPOTS.forEach((s) => { s.km = roadKm(BASE, s); s.fee = travelFee(s.km); });
+
+const state = { plan: 'std', mood: 'cine', color: 'on', time: 'any', spot: 'A', photo: 'p0', opts: {} };
+const $ = (id) => document.getElementById(id);
+const mapSrc = (q) => 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=12&output=embed';
+const card = (key, id, inner, extra = '') => `<button type="button" class="opt ${extra}" data-key="${key}" data-id="${id}" aria-pressed="${key === 'opts' ? !!state.opts[id] : state[key] === id}">${inner}</button>`;
+const choiceGroup = (key, list) => list.map((o) => card(key, o.id, `<b>${o.name}</b>${o.note ? `<small>${o.note}</small>` : ''}${'add' in o ? `<span class="price">${plus(o.add)}</span>` : ''}`)).join('');
+
+function render() {
+  const plan = PLANS.find((p) => p.id === state.plan);
+  $('plans').innerHTML = PLANS.map((p) => card('plan', p.id, `
+    <span class="en" style="font-size:20px;font-weight:700">${p.en}</span><span style="font-size:12px">${p.name}</span>
+    <span class="en" style="font-size:34px;font-weight:700;margin-top:6px">${yen(p.price)}</span>
+    <span style="font-size:13px;font-weight:700;color:var(--accent-ink)">${p.scenes}</span>
+    <span style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;font-size:13px">
+      <span style="display:flex;justify-content:space-between"><span style="color:var(--sub)">撮影内容</span>写真＋動画</span>
+      <span style="display:flex;justify-content:space-between"><span style="color:var(--sub)">納期</span>${p.deliver}</span>
+      <span style="display:flex;justify-content:space-between"><span style="color:var(--sub)">当日の拘束</span>${p.hours}</span>
+    </span>`)).join('');
+  $('planTitle').textContent = plan.name + 'の撮影内容';
+  $('planCaption').textContent = CAPTIONS[plan.id];
+  if (plan.id === 'full') {
+    $('legend').innerHTML = '';
+    $('scenes').style.setProperty('--min', '200px');
+    $('scenes').innerHTML = FULL_STEPS.map(([n, t, d]) => `<div style="background:#F4E9DB;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px"><span class="en" style="font-size:12px;font-weight:700;color:var(--accent-ink)">${n}</span><b style="font-size:17px">${t}</b><span style="font-size:13px;color:var(--sub);line-height:1.7">${d}</span></div>`).join('');
+  } else {
+    $('legend').innerHTML = `<span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:var(--ink)"></span>基本シーン 10</span><span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:4px;border:2px dashed var(--accent)"></span>お好みシーン ${plan.req}</span>`;
+    $('scenes').style.setProperty('--min', '130px');
+    $('scenes').innerHTML = BASE_SCENES.map(([t, d], i) => `<div class="tile"><div class="ph">[写真]<span class="n en">${String(i + 1).padStart(2, '0')}</span></div><b style="font-size:13px">${t}</b><span style="font-size:12px;color:var(--sub);line-height:1.6">${d}</span></div>`).join('')
+      + Array.from({ length: plan.req }, (_, i) => `<div class="tile"><div class="ph req"><span class="en" style="font-size:26px;font-weight:700;line-height:1">+</span><b style="font-size:11px">お好み ${i + 1}</b></div><b style="font-size:13px;color:var(--accent-ink)">リクエスト ${i + 1}</b><span style="font-size:12px;color:var(--sub);line-height:1.6">${i < 2 ? '撮ってほしい場面を自由に指定' : 'カスタマイズで追加'}</span></div>`).join('');
+  }
+  $('moods').innerHTML = choiceGroup('mood', MOODS);
+  $('colors').innerHTML = choiceGroup('color', COLORS);
+  $('times').innerHTML = choiceGroup('time', TIMES);
+  $('photos').innerHTML = choiceGroup('photo', PHOTOS);
+  $('opts').innerHTML = OPTS.map((o) => card('opts', o.id, `<b>${o.name}</b><small>${o.note}</small><span class="price">${plus(o.add)}</span>`)).join('');
+  $('spots').innerHTML = SPOTS.map((s) => card('spot', s.id, `<b>${s.name}</b><small>${s.note}</small><span class="price">約${s.km}km ／ 出張費 ${s.fee === null ? '別途見積もり' : yen(s.fee)}</span>`)).join('')
+    + card('spot', 'req', `<b style="color:var(--accent-ink)">＋ 希望の場所をリクエスト</b><small>「ここで撮ってほしい」「こんな場所がいい」を伝える</small>`, state.spot === 'req' ? '' : 'dashed');
+  $('reqBox').hidden = state.spot !== 'req';
+
+  // 出張費
+  let spotName, km, fee;
+  if (state.spot === 'req') {
+    const v = $('reqKm').value.trim();
+    km = v === '' ? null : Number(v);
+    fee = km === null || isNaN(km) ? null : travelFee(km);
+    spotName = '希望の場所';
+  } else {
+    const s = SPOTS.find((x) => x.id === state.spot);
+    ({ km, fee } = s); spotName = s.short;
+  }
+  const color = COLORS.find((x) => x.id === state.color), time = TIMES.find((x) => x.id === state.time), photo = PHOTOS.find((x) => x.id === state.photo);
+  const chosen = OPTS.filter((o) => state.opts[o.id]);
+  const lines = [
+    [plan.name + 'プラン', yen(plan.price)], [color.name, yen(color.add)], ['時間指定：' + time.name, yen(time.add)], ['写真：' + photo.name, yen(photo.add)],
+    ...chosen.map((o) => [o.name, yen(o.add)]),
+    ['出張費（' + spotName + (km === null || isNaN(km) ? '' : ' 約' + km + 'km') + '）', fee === null ? '別途' : yen(fee)]
+  ];
+  const total = plan.price + color.add + time.add + photo.add + chosen.reduce((a, o) => a + o.add, 0) + (fee ?? 0);
+  $('lines').innerHTML = lines.map(([l, a]) => `<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--line)">${esc(l)}</span><span class="en">${a}</span></div>`).join('');
+  $('total').textContent = yen(total) + (fee === null ? '〜' : '');
+  $('meta').innerHTML = `<span>納期：${state.opts.same ? '撮影当日' : plan.deliver}</span><span>当日の拘束：${plan.hours}</span>${fee === null ? '<span>出張費は場所を確認してからお知らせします。</span>' : ''}`;
+}
+
+function showMap() {
+  if (state.spot === 'req') {
+    const q = $('reqPlace').value.trim();
+    if (q) $('map').src = mapSrc(q);
+  } else {
+    const s = SPOTS.find((x) => x.id === state.spot);
+    $('map').src = mapSrc(s.lat + ',' + s.lng);
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-key]');
+  if (!b) return;
+  const { key, id } = b.dataset;
+  if (key === 'opts') state.opts[id] = !state.opts[id]; else state[key] = id;
+  render();
+  if (key === 'spot') showMap();
+});
+$('reqKm').addEventListener('input', render);
+$('reqShow').addEventListener('click', showMap);
+render();
+showMap();
+
+// self-check: 出張費ルール
+console.assert(travelFee(12) === 2000 && travelFee(60) === 6000 && travelFee(151) === null, 'travelFee');
+</script>
+</body>
+</html>
