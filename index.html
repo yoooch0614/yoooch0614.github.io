@@ -122,11 +122,9 @@
   .btn:hover span{ width:76px; }
 
   /* ───────── SKILLS ───────── */
-  .skills{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; }
-  .sk h3{ margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--ink); display:flex; align-items:center; gap:10px; font-family:Karla,sans-serif; font-size:13px; letter-spacing:.14em; text-transform:uppercase; }
-  .sk h3 i{ width:14px; height:14px; background:var(--ink); }
-  .sk ul{ list-style:none; font-size:14px; }
-  .sk li{ padding:3px 0; }
+  .skills{ border-top:1px solid var(--ink); }
+  .skills>div{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:16px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:1.7; }
+  .skills dt{ font-family:Karla,sans-serif; font-weight:700; font-size:12px; letter-spacing:.14em; text-transform:uppercase; padding-top:2px; }
 
   /* ───────── HOBBY ───────── */
   .subh{ display:flex; align-items:baseline; gap:14px; margin-bottom:24px; }
@@ -179,7 +177,6 @@
   [data-reveal].in{ opacity:1; transform:none; }
 
   @media (max-width:1100px){
-    .skills{ grid-template-columns:repeat(2,minmax(0,1fr)); }
     .proj{ grid-template-columns:minmax(0,1fr); gap:24px; }
   }
   @media (max-width:900px){
@@ -200,7 +197,7 @@
     .card{ width:240px; height:344px; } .card .comp{ width:160px; height:160px; top:80px; left:20px; } .vt{ font-size:17px; }
   }
   @media (max-width:520px){
-    .skills{ grid-template-columns:minmax(0,1fr); } .photos{ columns:1; }
+    .skills>div{ grid-template-columns:minmax(0,1fr); gap:0; } .photos{ columns:1; }
     .mega-row{ gap:12px; } .edu>div{ grid-template-columns:minmax(0,1fr); gap:4px; }
     .mk{ flex-basis:260px; }
   }
@@ -323,12 +320,12 @@
   <div class="mega-row"><h2 class="mega">Skills</h2><div class="jp"><span class="vj">技術</span><span class="no">03</span></div></div>
   <div class="sec">
     <div><div class="mon" aria-hidden="true"><i style="clip-path:polygon(50% 4%,100% 92%,0% 92%)"></i></div></div>
-    <div class="skills" data-reveal>
-      <div class="sk"><h3><i style="border-radius:100% 0 0 0"></i>Languages</h3><ul><li>Python</li><li>C / C++ / C#</li><li>JavaScript</li><li>HTML / CSS</li><li>GLSL</li><li>Swift</li></ul></div>
-      <div class="sk"><h3><i style="border-radius:50%"></i>Robotics</h3><ul><li>ROS1 / ROS2</li><li>Linux</li><li>Arduino / RaspberryPi / Jetson</li><li>SLAM / V-SLAM</li><li>FK / IK</li><li>Hexapod / Unitree Go2</li></ul></div>
-      <div class="sk"><h3><i style="clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></i>UI / Web</h3><ul><li>WebXR</li><li>Three.js</li><li>A-Frame</li><li>Node.js</li><li>Flask</li><li>WebSocket</li></ul></div>
-      <div class="sk"><h3><i style="border-radius:7px 7px 0 0"></i>Design / Other</h3><ul><li>Fusion 360</li><li>Blender</li><li>Unity</li><li>MATLAB</li><li>DaVinci Resolve</li><li>Photoshop / Lightroom / Illustrator</li></ul></div>
-    </div>
+    <dl class="skills" data-reveal>
+      <div><dt>Languages</dt><dd>Python · C / C++ / C# · JavaScript · HTML / CSS · GLSL · Swift</dd></div>
+      <div><dt>Robotics</dt><dd>ROS1 / ROS2 · Linux · Arduino / RaspberryPi / Jetson · SLAM / V-SLAM · FK / IK · Hexapod / Unitree Go2</dd></div>
+      <div><dt>UI / Web</dt><dd>WebXR · Three.js · A-Frame · Node.js · Flask · WebSocket</dd></div>
+      <div><dt>Design / Other</dt><dd>Fusion 360 · Blender · Unity · MATLAB · DaVinci Resolve · Photoshop / Lightroom / Illustrator</dd></div>
+    </dl>
   </div>
   <div class="band" id="band" aria-hidden="true"></div>
 </section>
@@ -407,7 +404,7 @@
           </div>
         </div>
         <div class="ctrl">
-          <div class="pill"><button type="button" id="pause" aria-label="スクロールを一時停止"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button></div>
+          <div class="pill"><button type="button" id="prev" aria-label="前の作品へ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="pause" aria-label="スクロールを一時停止"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button><button type="button" id="next" aria-label="次の作品へ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
           <span class="lbl">More to come...</span>
         </div>
       </div>
@@ -528,7 +525,7 @@ function loopTrack(t, pxPerSec){
     lastW = innerWidth; clearTimeout(timer); timer = setTimeout(build, 200);
   });
 }
-loopTrack(track, 28);
+loopTrack(track, 40);
 loopTrack(mtrack, 21);
 
 if (!reduceMotion){
@@ -538,7 +535,7 @@ if (!reduceMotion){
       if (Math.random() < 0.2) setBg(c, pick(BGS));
       paint(c, false);
     }
-  }, 800);
+  }, 300); // wait between batches of shape changes
 }
 
 /* ───────── maker carousel pause ───────── */
@@ -552,6 +549,26 @@ if (!reduceMotion){
     pauseBtn.querySelector('path').setAttribute('d', paused ? 'M8 5v14l11-7z' : 'M7 5h3v14H7zM14 5h3v14h-3z');
   };
   if (reduceMotion) pauseBtn.hidden = true;
+
+  // arrows: shift the looping animation by one card (smoothly), or scroll when motion is reduced
+  const card = mtrack.firstElementChild;
+  let busy = false;
+  const step = dir => {
+    const px = card.offsetWidth + parseFloat(getComputedStyle(card).marginRight);
+    const a = mtrack.getAnimations()[0];
+    if (!a) { mtrack.parentElement.scrollBy({ left: dir * px, behavior: 'smooth' }); return; }
+    if (busy) return; busy = true;
+    const dur = a.effect.getComputedTiming().duration;
+    const from = a.currentTime, delta = dir * px / (mtrack.scrollWidth / 2) * dur, t0 = performance.now();
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / 400), e = 1 - Math.pow(1 - k, 3);
+      a.currentTime = ((from + delta * e) % dur + dur) % dur; // wrap so going back past the start keeps looping
+      if (k < 1) requestAnimationFrame(tick); else busy = false;
+    };
+    requestAnimationFrame(tick);
+  };
+  document.getElementById('prev').onclick = () => step(-1);
+  document.getElementById('next').onclick = () => step(1);
 })();
 
 /* ───────── crosshair cursor (mouse only) ───────── */
