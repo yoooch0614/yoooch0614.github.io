@@ -165,13 +165,6 @@
   footer{ position:relative; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:28px 0 32px; font-family:Karla,sans-serif; font-size:12px; letter-spacing:.1em; }
   footer a{ border-bottom:1px solid var(--ink); }
 
-  /* ───────── CURSOR (crosshair) ───────── */
-  .cx,.cy,.cd{ position:fixed; pointer-events:none; z-index:9999; background:#fff; mix-blend-mode:difference; opacity:0; transition:opacity .15s; }
-  .cx{ left:0; right:0; top:0; height:1px; }
-  .cy{ top:0; bottom:0; left:0; width:1px; }
-  .cd{ left:0; top:0; width:7px; height:7px; border-radius:50%; }
-  .cur-on .cx,.cur-on .cy,.cur-on .cd{ opacity:1; }
-
   /* reveal */
   [data-reveal]{ opacity:0; transform:translateY(24px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
   [data-reveal].in{ opacity:1; transform:none; }
@@ -435,9 +428,6 @@
 </main>
 </div>
 
-<div class="cx" aria-hidden="true"></div>
-<div class="cy" aria-hidden="true"></div>
-<div class="cd" aria-hidden="true"></div>
 
 <script>
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -570,23 +560,6 @@ if (!reduceMotion){
   document.getElementById('prev').onclick = () => step(-1);
   document.getElementById('next').onclick = () => step(1);
 })();
-
-/* ───────── crosshair cursor (mouse only) ───────── */
-if (matchMedia('(pointer: fine)').matches){
-  const [cx, cy, cd] = ['.cx', '.cy', '.cd'].map(s => document.querySelector(s));
-  let x = 0, y = 0, raf = 0;
-  addEventListener('mousemove', e => {
-    x = e.clientX; y = e.clientY;
-    document.body.classList.add('cur-on');
-    if (!raf) raf = requestAnimationFrame(() => {
-      raf = 0;
-      cx.style.transform = `translateY(${y}px)`;
-      cy.style.transform = `translateX(${x}px)`;
-      cd.style.transform = `translate(${x - 3}px, ${y - 3}px)`;
-    });
-  });
-  document.addEventListener('mouseleave', () => document.body.classList.remove('cur-on'));
-}
 
 /* ───────── scroll reveals ───────── */
 const io = new IntersectionObserver(entries => {
