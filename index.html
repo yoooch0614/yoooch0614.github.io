@@ -115,13 +115,24 @@
   .proj h3{ margin:6px 0 14px; font-size:22px; line-height:1.5; font-weight:700; }
   .meta{ display:flex; flex-wrap:wrap; gap:4px 18px; font-size:13px; margin-bottom:14px; }
   .meta b{ background:var(--accent); color:var(--ink); padding:0 6px; font-weight:500; }
-  .lead{ font-size:15px; font-weight:700; line-height:1.7; margin-bottom:14px; display:grid; grid-template-columns:3.6em minmax(0,1fr); gap:10px; }
-  .pts{ list-style:none; font-size:14px; line-height:1.75; display:grid; gap:8px; }
-  .pts li{ display:grid; grid-template-columns:3.6em minmax(0,1fr); gap:10px; }
-  .lead b,.pts b{ font-family:"Zen Kaku Gothic New",sans-serif; font-size:12px; font-weight:700; letter-spacing:.08em; padding-top:2px; opacity:.6; }
+  .spec{ border-top:1px solid rgba(245,245,245,.5); }
+  .sr{ display:grid; grid-template-columns:4em minmax(0,1fr); gap:16px; padding:12px 0; border-bottom:1px solid rgba(245,245,245,.18); font-size:14px; line-height:1.75; }
+  .sr .k{ font-family:"Zen Kaku Gothic New",sans-serif; font-size:12px; font-weight:700; letter-spacing:.08em; padding-top:2px; opacity:.6; }
+  .sr .res{ font-size:15px; font-weight:700; }
+  .sr .tech{ font-family:Karla,sans-serif; font-size:13px; letter-spacing:.02em; }
+  .sr .note{ display:block; margin-top:4px; font-family:"Zen Kaku Gothic New",sans-serif; font-size:12px; opacity:.6; }
+  .foot>.tg+*{ margin-left:auto; }
+  .tg{ display:inline-flex; align-items:center; gap:12px; padding:9px 12px 9px 16px; border:1.5px solid currentColor; background:transparent; color:inherit; cursor:pointer; font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em; transition:background .3s; }
+  .tg:hover,.tg:focus-visible{ background:var(--accent); border-color:var(--accent); color:var(--ink); }
+  .tg i{ position:relative; width:14px; height:14px; }
+  .tg i::before,.tg i::after{ content:""; position:absolute; left:0; top:6px; width:14px; height:2px; background:currentColor; transition:transform .4s cubic-bezier(.7,0,.2,1); }
+  .tg i::after{ transform:rotate(90deg); }
+  .tg[aria-expanded="true"] i::after{ transform:rotate(0); }
+  .tg .t-close,.tg[aria-expanded="true"] .t-open{ display:none; }
+  .tg[aria-expanded="true"] .t-close{ display:inline; }
   .tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
   .tags span{ font-family:Karla,sans-serif; font-size:12px; padding:1px 9px; border:1px solid currentColor; }
-  .foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; margin-top:8px; }
+  .foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; margin-top:20px; }
   .priv{ font-size:13px; color:var(--sub); }
   .btn{ display:inline-flex; align-items:center; gap:14px; font-size:14px; min-height:44px; }
   .btn span{ display:inline-flex; align-items:center; justify-content:center; width:60px; height:32px; background:var(--accent); color:var(--ink); border-radius:4px; transition:width .4s cubic-bezier(.7,0,.2,1); flex:none; }
@@ -282,10 +293,9 @@
             <div class="idx">01</div>
             <h3>VR遠隔操作支援インターフェース</h3>
             <div class="meta"><span>Award <b>高専学会 優秀賞</b></span><span class="en">2024 – 2025</span></div>
-            <p class="lead"><b>結果</b><span>6脚ロボットを360度カメラとVRで遠隔操作するシステムを一人で開発し，日本高専学会で優秀賞を受賞した．</span></p>
-            <ul class="pts"><li><b>背景</b>被災地など人が立ち入れない場所で，操作者が周囲の状況を直感的に把握できる遠隔操作を目指した</li><li><b>工夫</b>ORB-SLAM3で周囲の環境をマッピングし，VR空間の中に危険箇所を提示</li><li><b>工夫</b>遅延が生じる箇所を段階ごとに測って絞り込み，通信方式とデータ量を見直して，映像の遅延を約100〜150msから20〜40msへ（約70%）削減</li><li><b>学び</b>複数の技術を一つのシステムにまとめ，課題を切り分けて一つずつ解く進め方</li></ul>
-            <div class="tags"><span>WebXR</span><span>Three.js</span><span>ORB-SLAM3</span><span>ROS Noetic</span><span>Jetson</span><span>逆運動学</span><span>VR</span><span>Dynamixel</span></div>
-            <div class="foot"><span class="priv">コードは研究の都合により非公開</span><a class="btn" href="https://www.ct.omu.ac.jp/info/news/entry-91537.html">高専HP<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></div>
+            <div class="spec"><div class="sr"><span class="k">結果</span><span class="res">6脚ロボットを360度カメラとVRで遠隔操作するシステムを一人で開発し，日本高専学会で優秀賞を受賞した．</span></div><div class="sr"><span class="k">技術</span><span class="tech">WebXR · Three.js · ORB-SLAM3 · ROS Noetic · Jetson · 逆運動学 · VR · Dynamixel<span class="note">コードは研究の都合により非公開</span></span></div></div>
+            <div class="more" id="more-01" hidden><div class="sr"><span class="k">背景</span><span>被災地など人が立ち入れない場所で，操作者が周囲の状況を直感的に把握できる遠隔操作を目指した</span></div><div class="sr"><span class="k">工夫</span><span>360度映像から周囲の地図を作り，障害物との距離に応じた色とアイコンで危険箇所を映像に重ねて表示</span></div><div class="sr"><span class="k">工夫</span><span>借りた機体に不具合があったため設計から作り直し，逆運動学を実装して足先位置を可視化するツールも作った</span></div><div class="sr"><span class="k">工夫</span><span>遅延が生じる箇所を段階ごとに測って絞り込み，通信方式とデータ量を見直して，映像の遅延を約100〜150msから20〜40msへ（約70%）削減</span></div><div class="sr"><span class="k">学び</span><span>予想外の事態でも問題を階層に分け，段階的に解いて期限内に目標を達成する進め方</span></div></div>
+            <div class="foot"><button type="button" class="tg" aria-expanded="false" aria-controls="more-01"><span class="t-open">詳しく見る</span><span class="t-close">閉じる</span><i aria-hidden="true"></i></button><a class="btn" href="https://www.ct.omu.ac.jp/info/news/entry-91537.html">高専HP<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></div>
           </div>
         </article>
 
@@ -295,10 +305,9 @@
             <div class="idx">02</div>
             <h3>モバイル端末を用いた公道における点群生成・結合技術の開発と点群地図の作成</h3>
             <div class="meta"><span>Award <b>高専学会 優秀賞</b></span><span class="en">2024 – 2025</span></div>
-            <p class="lead"><b>結果</b><span>360度カメラの映像から公道の点群地図をつくる技術を，専門の異なるチームで開発し，高専学会で優秀賞を受賞した．</span></p>
-            <ul class="pts"><li><b>背景</b>映像から点群をつくるには，各フレームに正確な位置情報を対応づける必要があった</li><li><b>担当</b>360度動画からジオタグ付き画像を自動で生成するパイプラインを構築（映像処理）</li><li><b>チーム</b>土木・電気電子・機械と背景の異なるメンバーで，得意を活かして役割を補い合った</li></ul>
-            <div class="tags"><span>Point Cloud</span><span>GoPro</span><span>Metashape</span><span>ffmpeg</span><span>GPMF</span><span>GPX</span></div>
-            <div class="foot"><span class="priv">コードは研究の都合により非公開</span><a class="btn" href="https://researchmap.jp/imochan55/presentations/51059904">researchmap<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></div>
+            <div class="spec"><div class="sr"><span class="k">結果</span><span class="res">360度カメラの映像から公道の点群地図をつくる技術を，専門の異なるチームで開発し，高専学会で優秀賞を受賞した．</span></div><div class="sr"><span class="k">技術</span><span class="tech">Point Cloud · GoPro · Metashape · ffmpeg · GPMF · GPX<span class="note">コードは研究の都合により非公開</span></span></div></div>
+            <div class="more" id="more-02" hidden><div class="sr"><span class="k">背景</span><span>映像から点群をつくるには，各フレームに正確な位置情報を対応づける必要があった</span></div><div class="sr"><span class="k">担当</span><span>360度動画からジオタグ付き画像を自動で生成するパイプラインを構築（映像処理）</span></div><div class="sr"><span class="k">チーム</span><span>土木・電気電子・機械と背景の異なるメンバーで，得意を活かして役割を補い合った</span></div></div>
+            <div class="foot"><button type="button" class="tg" aria-expanded="false" aria-controls="more-02"><span class="t-open">詳しく見る</span><span class="t-close">閉じる</span><i aria-hidden="true"></i></button><a class="btn" href="https://researchmap.jp/imochan55/presentations/51059904">researchmap<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></div>
           </div>
         </article>
 
@@ -308,10 +317,9 @@
             <div class="idx">03</div>
             <h3>廃炉創造ロボコン｜6脚ロボット</h3>
             <div class="meta"><span>Award <b>特別賞</b></span><span class="en">2023</span></div>
-            <p class="lead"><b>結果</b><span>廃炉作業を想定した6脚ロボットを4人のチームで開発し，廃炉創造ロボコンで特別賞を受賞した．</span></p>
-            <ul class="pts"><li><b>背景</b>福島第一原子力発電所の廃炉作業を想定し，人が立ち入れない環境で動くロボットに挑んだ</li><li><b>担当</b>Arduinoによるサーボ制御．旋回や姿勢変化まで含めて安定して歩けることにこだわった</li><li><b>工夫</b>接地の不安定さや旋回時の負荷を，実機での検証を重ねて機構の形と制御パラメータで調整</li><li><b>反省</b>本番では使い込んだサーボが故障して課題は未達．負荷や破損まで想定して設計・検証する大切さを学んだ</li></ul>
-            <div class="tags"><span>シリアルサーボ</span><span>Arduino</span><span>歩行制御</span><span>ROS Noetic</span></div>
-            <div class="foot"><span></span><a class="btn" href="https://fdecomi.fukushima-nct.ac.jp/">廃炉創造ロボコン<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></div>
+            <div class="spec"><div class="sr"><span class="k">結果</span><span class="res">廃炉作業を想定した6脚ロボットを4人のチームで開発し，廃炉創造ロボコンで特別賞を受賞した．</span></div><div class="sr"><span class="k">技術</span><span class="tech">シリアルサーボ · Arduino · 歩行制御 · ROS Noetic</span></div></div>
+            <div class="more" id="more-03" hidden><div class="sr"><span class="k">背景</span><span>福島第一原子力発電所の廃炉作業を想定し，人が立ち入れない環境で動くロボットに挑んだ</span></div><div class="sr"><span class="k">担当</span><span>歩行の制御と工程管理</span></div><div class="sr"><span class="k">工夫</span><span>短い開発期間の中で開発を止めない仕組みをつくり，スピードを重視して開発を進めた</span></div><div class="sr"><span class="k">反省</span><span>予算の都合でサーボの予備がなく，負荷を抑える実験の回数や日程も組んでいなかった．危惧していた故障が本番で起き，課題は未達だった</span></div></div>
+            <div class="foot"><button type="button" class="tg" aria-expanded="false" aria-controls="more-03"><span class="t-open">詳しく見る</span><span class="t-close">閉じる</span><i aria-hidden="true"></i></button><a class="btn" href="https://fdecomi.fukushima-nct.ac.jp/">廃炉創造ロボコン<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></div>
           </div>
         </article>
 
@@ -321,10 +329,9 @@
             <div class="idx">04</div>
             <h3>AIピッチコンテスト VORN Challenge 2026｜すきのたね</h3>
             <div class="meta"><span>Award <b>協賛企業賞（パワーソリューションズ賞）</b></span><span class="en">2026</span></div>
-            <p class="lead"><b>結果</b><span>学生AIピッチコンテストVORN Challenge 2026（デジタル庁・文部科学省・経済産業省 後援）で，応募68件の中から協賛企業賞を受賞した．</span></p>
-            <ul class="pts"><li><b>背景</b>共働き家庭が増え，子どもの個性や得意不得意，接し方を知りたい親が多いと考えた</li><li><b>課題</b>大人向けの診断は子どもが答えるには難しく，子ども向けの診断アプリは親が答えるため，親が気づいていない個性が反映されない</li><li><b>提案</b>絵本のミッションに取り組む様子から下位特性をAIで読み取り，ビッグファイブに基づくアルゴリズムで個性や傾向，接し方，合う習い事まで提案する絵本アプリ「すきのたね」</li><li><b>担当</b>チームマネジメント，アプリの実装補佐，撮影，イメージ動画とホームページの制作，本番のプレゼン</li><li><b>工夫</b>保育園4園・習い事30教室での聞き取りと保護者86人へのアンケートでニーズを確かめ，審査する側に価値が伝わるよう見せ方を磨いた</li></ul>
-            <div class="tags"><span>Business Pitch</span><span>AI</span><span>Big Five</span><span>ヒアリング調査</span><span>アンケート調査</span><span>プロトタイピング</span></div>
-            <div class="foot"><span></span><span style="display:flex;flex-wrap:wrap;gap:0 20px"><a class="btn" href="https://x.com/vorn_press/status/2125138523204604235" target="_blank" rel="noopener">受賞の発表<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a><a class="btn" href="https://vorn-challenge.com/" target="_blank" rel="noopener">VORN Challenge<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></span></div>
+            <div class="spec"><div class="sr"><span class="k">結果</span><span class="res">学生AIピッチコンテストVORN Challenge 2026（デジタル庁・文部科学省・経済産業省 後援）で，応募68件の中から協賛企業賞を受賞した．</span></div><div class="sr"><span class="k">技術</span><span class="tech">Business Pitch · AI · Big Five · ヒアリング調査 · アンケート調査 · プロトタイピング</span></div></div>
+            <div class="more" id="more-04" hidden><div class="sr"><span class="k">背景</span><span>共働き家庭が増え，子どもの個性や得意不得意，接し方を知りたい親が多いと考えた</span></div><div class="sr"><span class="k">課題</span><span>大人向けの診断は子どもが答えるには難しく，子ども向けの診断アプリは親が答えるため，親が気づいていない個性が反映されない</span></div><div class="sr"><span class="k">提案</span><span>絵本のミッションに取り組む様子から下位特性をAIで読み取り，ビッグファイブに基づくアルゴリズムで個性や傾向，接し方，合う習い事まで提案する絵本アプリ「すきのたね」</span></div><div class="sr"><span class="k">担当</span><span>チームマネジメント，アプリの実装補佐，撮影，イメージ動画とホームページの制作，本番のプレゼン</span></div><div class="sr"><span class="k">工夫</span><span>保育園4園・習い事30教室での聞き取りと保護者86人へのアンケートでニーズを確かめ，審査する側に価値が伝わるよう見せ方を磨いた</span></div></div>
+            <div class="foot"><button type="button" class="tg" aria-expanded="false" aria-controls="more-04"><span class="t-open">詳しく見る</span><span class="t-close">閉じる</span><i aria-hidden="true"></i></button><span style="display:flex;flex-wrap:wrap;gap:0 20px"><a class="btn" href="https://x.com/vorn_press/status/2125138523204604235" target="_blank" rel="noopener">受賞の発表<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a><a class="btn" href="https://vorn-challenge.com/" target="_blank" rel="noopener">VORN Challenge<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></span></div>
           </div>
         </article>
 
@@ -587,6 +594,12 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
 }, { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+<script>
+document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{
+  const open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',open); document.getElementById(b.getAttribute('aria-controls')).hidden=!open;
+}));
 </script>
 </body>
 </html>
