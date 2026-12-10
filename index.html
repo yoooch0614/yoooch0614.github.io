@@ -106,13 +106,19 @@
   .dark .z{ position:relative; z-index:1; }
   .proj{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; padding:40px 0; }
   .media{ aspect-ratio:16/10; background:#fff; position:relative; overflow:hidden; }
-  .media video{ width:100%; height:100%; object-fit:cover; display:block; }
+  .media video,.media img{ width:100%; height:100%; object-fit:cover; display:block; }
+  /* second photo fades in and out over the first, like the looping videos */
+  .media img.xfade{ position:absolute; inset:0; animation:xfade 10s ease-in-out infinite; }
+  @keyframes xfade{ 0%,40%{opacity:0} 50%,90%{opacity:1} 100%{opacity:0} }
   .media .comp{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:140px; height:140px; }
   .idx{ font-family:Syne,sans-serif; font-weight:700; font-size:15px; }
   .proj h3{ margin:6px 0 14px; font-size:22px; line-height:1.5; font-weight:700; }
   .meta{ display:flex; flex-wrap:wrap; gap:4px 18px; font-size:13px; margin-bottom:14px; }
   .meta b{ background:var(--accent); color:var(--ink); padding:0 6px; font-weight:500; }
-  .desc{ font-size:14px; line-height:1.85; }
+  .lead{ font-size:15px; font-weight:700; line-height:1.7; margin-bottom:14px; display:grid; grid-template-columns:3.6em minmax(0,1fr); gap:10px; }
+  .pts{ list-style:none; font-size:14px; line-height:1.75; display:grid; gap:8px; }
+  .pts li{ display:grid; grid-template-columns:3.6em minmax(0,1fr); gap:10px; }
+  .lead b,.pts b{ font-family:"Zen Kaku Gothic New",sans-serif; font-size:12px; font-weight:700; letter-spacing:.08em; padding-top:2px; opacity:.6; }
   .tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
   .tags span{ font-family:Karla,sans-serif; font-size:12px; padding:1px 9px; border:1px solid currentColor; }
   .foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; margin-top:8px; }
@@ -146,22 +152,25 @@
   .status{ display:flex; align-items:center; gap:8px; font-size:12px; }
   .status i{ width:8px; height:8px; border-radius:50%; background:var(--ink); }
   .ctrl{ display:flex; justify-content:space-between; align-items:center; margin-top:24px; }
-  .pill{ display:inline-flex; gap:8px; padding:5px; border:1px solid var(--ink); border-radius:999px; }
-  .pill button{ width:46px; height:46px; border-radius:50%; border:0; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; background:var(--ink); color:#fff; }
+  .pill{ display:inline-flex; }
+  .pill button{ width:56px; height:44px; border:1.5px solid var(--ink); margin-left:-1.5px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; background:transparent; color:var(--ink); transition:background .3s; }
+  .pill button:first-child{ margin-left:0; }
+  .pill button:hover{ background:var(--accent); }
+  .pill #pause{ background:var(--ink); color:#fff; }
+  .pill #pause:hover{ background:var(--accent); color:var(--ink); }
 
   /* ───────── CONTACT ───────── */
   .contact{ position:relative; margin-top:120px; padding-bottom:40px; }
   /* the moving text runs in empty bands above/below the box, never under readable text */
-  .ticker{ position:absolute; left:-10%; width:120%; white-space:nowrap; font-family:Syne,sans-serif; font-weight:800; font-size:110px; letter-spacing:-.04em; line-height:1; color:var(--gray); pointer-events:none; overflow:hidden; transform:rotate(-4deg); }
-  .ticker div{ display:inline-block; animation:slide 40s linear infinite; }
-  .ticker.rev div{ animation-direction:reverse; }
-  .stage{ position:relative; overflow:hidden; padding:220px 0; margin-top:24px; } /* clips the tilted text to the empty bands */
-  .tk1{ top:55px; } .tk2{ bottom:55px; }
-  .box{ position:relative; z-index:1; background:var(--accent); padding:72px 64px; display:grid; grid-template-columns:minmax(0,6fr) auto; gap:48px; align-items:end; }
-  .box .vt2{ writing-mode:vertical-rl; font-size:40px; font-weight:500; letter-spacing:.1em; line-height:1.6; }
-  .box .links{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; }
-  .box .links a{ overflow-wrap:anywhere; }
-  .box .btn span{ background:var(--ink); color:#fff; }
+  .reach{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:56px; align-items:start; margin:72px 0 120px; }
+  .rows{ border-top:1.5px solid var(--ink); }
+  .row{ position:relative; isolation:isolate; display:grid; grid-template-columns:110px minmax(0,1fr) 44px; gap:16px; align-items:center; padding:28px 12px; border-bottom:1.5px solid var(--ink); }
+  .row::before{ content:""; position:absolute; inset:0; z-index:-1; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .5s cubic-bezier(.7,0,.2,1); }
+  .row:hover::before,.row:focus-visible::before{ transform:scaleX(1); }
+  .row .val{ font-family:Syne,sans-serif; font-weight:700; font-size:clamp(18px,2.4vw,32px); letter-spacing:-.02em; line-height:1.2; overflow-wrap:anywhere; }
+  .row i{ width:44px; height:44px; border:1.5px solid var(--ink); display:flex; align-items:center; justify-content:center; transition:transform .5s cubic-bezier(.7,0,.2,1); }
+  .row:hover i{ transform:rotate(45deg); }
+  .reach .vt2{ writing-mode:vertical-rl; font-size:34px; font-weight:500; letter-spacing:.1em; line-height:1.6; }
   footer{ position:relative; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:28px 0 32px; font-family:Karla,sans-serif; font-size:12px; letter-spacing:.1em; }
   footer a{ border-bottom:1px solid var(--ink); }
 
@@ -184,9 +193,9 @@
     .about{ grid-template-columns:minmax(0,1fr); }
     .state{ min-height:300px; } .state p{ font-size:30px; }
     .photos{ columns:2; }
-    .box{ grid-template-columns:minmax(0,1fr); padding:48px 24px; }
-    .stage{ padding:120px 0; }
-    .ticker{ font-size:64px; } .tk1{ top:28px; } .tk2{ bottom:28px; }
+    .reach{ grid-template-columns:minmax(0,1fr); gap:32px; }
+    .reach .vt2{ writing-mode:horizontal-tb; font-size:24px; order:-1; }
+    .row{ grid-template-columns:minmax(0,1fr) 44px; } .row .lbl{ grid-column:1 / -1; }
     .card{ width:240px; height:344px; } .card .comp{ width:160px; height:160px; top:80px; left:20px; } .vt{ font-size:17px; }
   }
   @media (max-width:520px){
@@ -196,7 +205,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{ scroll-behavior:auto; }
-    .track,.mtrack,.ticker div,.mon i{ animation:none; }
+    .track,.mtrack,.mon i,.media img.xfade{ animation:none; }
     .carousel{ overflow-x:auto; }
     .state line{ stroke-dashoffset:0; transition:none; }
     [data-reveal]{ opacity:1; transform:none; transition:none; }
@@ -263,7 +272,7 @@
     <div class="sec">
       <div>
         <div class="mon" aria-hidden="true"><i style="border-radius:100% 0 0 0;background:#f0b7d4"></i></div>
-        <p class="cap lbl">3 projects — research &amp; robocon</p>
+        <p class="cap lbl">4 projects — research, robocon &amp; pitch</p>
       </div>
       <div class="list">
 
@@ -272,9 +281,10 @@
           <div>
             <div class="idx">01</div>
             <h3>VR遠隔操作支援インターフェース</h3>
-            <div class="meta"><span>Role <b>個人開発</b></span><span>Award <b>高専学会 優秀賞</b></span><span class="en">2024 – 2025</span></div>
-            <p class="desc">6脚ロボットと360度カメラとMeta Quest 2を用いて遠隔操作するインターフェースを開発した．さらに，ORB-SLAM3で周囲環境をマッピングし，VR空間内に危険箇所を提示することで，操作者が状況をより直感的に把握できるように努力した．開発中は映像伝送の遅延が操作感の最大のボトルネックだったため，通信方式・データ量・描画処理を測定しながら段階的に見直し，遅延を約100〜150msから20〜40msへ（約70%）削減した．複数の技術を一つのシステムへ統合する難しさと，課題を段階的に切り分けて解くことの有効性を学んだ．</p>
-            <div class="tags"><span>WebXR</span><span>Three.js</span><span>ORB-SLAM3</span><span>ROS Noetic</span><span>Jetson</span><span>逆運動学</span><span>6脚ロボット</span><span>VR</span><span>Dynamixel</span></div>
+            <div class="meta"><span>Award <b>高専学会 優秀賞</b></span><span class="en">2024 – 2025</span></div>
+            <p class="lead"><b>結果</b><span>6脚ロボットを360度カメラとVRで遠隔操作するシステムを一人で開発し，日本高専学会で優秀賞を受賞した．</span></p>
+            <ul class="pts"><li><b>背景</b>被災地など人が立ち入れない場所で，操作者が周囲の状況を直感的に把握できる遠隔操作を目指した</li><li><b>工夫</b>ORB-SLAM3で周囲の環境をマッピングし，VR空間の中に危険箇所を提示</li><li><b>工夫</b>遅延が生じる箇所を段階ごとに測って絞り込み，通信方式とデータ量を見直して，映像の遅延を約100〜150msから20〜40msへ（約70%）削減</li><li><b>学び</b>複数の技術を一つのシステムにまとめ，課題を切り分けて一つずつ解く進め方</li></ul>
+            <div class="tags"><span>WebXR</span><span>Three.js</span><span>ORB-SLAM3</span><span>ROS Noetic</span><span>Jetson</span><span>逆運動学</span><span>VR</span><span>Dynamixel</span></div>
             <div class="foot"><span class="priv">コードは研究の都合により非公開</span><a class="btn" href="https://www.ct.omu.ac.jp/info/news/entry-91537.html">高専HP<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></div>
           </div>
         </article>
@@ -284,8 +294,9 @@
           <div>
             <div class="idx">02</div>
             <h3>モバイル端末を用いた公道における点群生成・結合技術の開発と点群地図の作成</h3>
-            <div class="meta"><span>Role <b>グループ研究・映像処理</b></span><span>Award <b>高専学会 優秀賞</b></span><span class="en">2024 – 2025</span></div>
-            <p class="desc">360度カメラを搭載したモバイル端末で公道を撮影し，その映像から点群を生成・結合して点群地図をつくる技術に取り組んだ．点群化には各フレームへ正確な位置情報を対応づける必要があるため，360度動画からジオタグ付き画像を自動生成するパイプラインを構築した．土木・電気電子・機械と背景の異なるメンバーが混ざるチームで研究を進めた．それぞれの得意を活かして役割を補い合い，進捗を共有しながら課題に取り組むなかで，専門の違いが視野の広がりに変わる手応えを得た．</p>
+            <div class="meta"><span>Award <b>高専学会 優秀賞</b></span><span class="en">2024 – 2025</span></div>
+            <p class="lead"><b>結果</b><span>360度カメラの映像から公道の点群地図をつくる技術を，専門の異なるチームで開発し，高専学会で優秀賞を受賞した．</span></p>
+            <ul class="pts"><li><b>背景</b>映像から点群をつくるには，各フレームに正確な位置情報を対応づける必要があった</li><li><b>担当</b>360度動画からジオタグ付き画像を自動で生成するパイプラインを構築（映像処理）</li><li><b>チーム</b>土木・電気電子・機械と背景の異なるメンバーで，得意を活かして役割を補い合った</li></ul>
             <div class="tags"><span>Point Cloud</span><span>GoPro</span><span>Metashape</span><span>ffmpeg</span><span>GPMF</span><span>GPX</span></div>
             <div class="foot"><span class="priv">コードは研究の都合により非公開</span><a class="btn" href="https://researchmap.jp/imochan55/presentations/51059904">researchmap<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></div>
           </div>
@@ -296,10 +307,24 @@
           <div>
             <div class="idx">03</div>
             <h3>廃炉創造ロボコン｜6脚ロボット</h3>
-            <div class="meta"><span>Role <b>グループ開発・制御</b></span><span>Award <b>特別賞</b></span><span class="en">Team of 4</span></div>
-            <p class="desc">高専本科時代，福島第一原子力発電所の廃炉作業を想定し，人が立ち入れない環境で動く6脚ロボットの開発にチームで取り組んだ．私はArduinoによるサーボ制御を担当し，脚を動かすだけでなく旋回や姿勢変化まで含めて安定して扱える歩行の実現にこだわった．試作段階では接地の不安定さや旋回時のサーボ負荷が課題となったため，実機での検証を重ね，機構形状と制御パラメータを調整した．本番では摩耗によるサーボのトラブルで課題達成には至らなかったが，この経験から，実環境で生じる負荷や破損まで想定して設計・検証する重要性を学んだ．最終的には，機体の独自性と開発姿勢が評価され，特別賞を受賞した．</p>
-            <div class="tags"><span>シリアルサーボ</span><span>Arduino</span><span>6脚ロボット</span><span>ROS Noetic</span><span>ロボコン</span><span>福島第一原子力発電所</span></div>
+            <div class="meta"><span>Award <b>特別賞</b></span><span class="en">2023</span></div>
+            <p class="lead"><b>結果</b><span>廃炉作業を想定した6脚ロボットを4人のチームで開発し，廃炉創造ロボコンで特別賞を受賞した．</span></p>
+            <ul class="pts"><li><b>背景</b>福島第一原子力発電所の廃炉作業を想定し，人が立ち入れない環境で動くロボットに挑んだ</li><li><b>担当</b>Arduinoによるサーボ制御．旋回や姿勢変化まで含めて安定して歩けることにこだわった</li><li><b>工夫</b>接地の不安定さや旋回時の負荷を，実機での検証を重ねて機構の形と制御パラメータで調整</li><li><b>反省</b>本番では使い込んだサーボが故障して課題は未達．負荷や破損まで想定して設計・検証する大切さを学んだ</li></ul>
+            <div class="tags"><span>シリアルサーボ</span><span>Arduino</span><span>歩行制御</span><span>ROS Noetic</span></div>
             <div class="foot"><span></span><a class="btn" href="https://fdecomi.fukushima-nct.ac.jp/">廃炉創造ロボコン<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></div>
+          </div>
+        </article>
+
+        <article class="proj" data-reveal>
+          <div class="media"><img src="media/web/vorn2026.jpg" width="1280" height="960" alt="VORN Challenge 2026 表彰式．チームPictuPathがパワーソリューションズ賞を受け取る様子" loading="lazy" decoding="async"><img class="xfade" src="media/web/sukinotane-team.jpg" width="1280" height="854" alt="チームPictuPathの集合写真" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="idx">04</div>
+            <h3>AIピッチコンテスト VORN Challenge 2026｜すきのたね</h3>
+            <div class="meta"><span>Award <b>協賛企業賞（パワーソリューションズ賞）</b></span><span class="en">2026</span></div>
+            <p class="lead"><b>結果</b><span>学生AIピッチコンテストVORN Challenge 2026（デジタル庁・文部科学省・経済産業省 後援）で，応募68件の中から協賛企業賞を受賞した．</span></p>
+            <ul class="pts"><li><b>背景</b>共働き家庭が増え，子どもの個性や得意不得意，接し方を知りたい親が多いと考えた</li><li><b>課題</b>大人向けの診断は子どもが答えるには難しく，子ども向けの診断アプリは親が答えるため，親が気づいていない個性が反映されない</li><li><b>提案</b>絵本のミッションに取り組む様子から下位特性をAIで読み取り，ビッグファイブに基づくアルゴリズムで個性や傾向，接し方，合う習い事まで提案する絵本アプリ「すきのたね」</li><li><b>担当</b>調査（聞き取り・アンケート），チームマネジメント，アプリの実装補佐，イメージ動画とホームページの制作，本番のプレゼン</li><li><b>工夫</b>保育園4園・習い事30教室での聞き取りと保護者86人へのアンケートでニーズを確かめ，審査する側に価値が伝わるよう見せ方を磨いた</li></ul>
+            <div class="tags"><span>Business Pitch</span><span>AI</span><span>Big Five</span><span>ヒアリング調査</span><span>アンケート調査</span><span>プロトタイピング</span></div>
+            <div class="foot"><span></span><span style="display:flex;flex-wrap:wrap;gap:0 20px"><a class="btn" href="https://x.com/vorn_press/status/2125138523204604235" target="_blank" rel="noopener">受賞の発表<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a><a class="btn" href="https://vorn-challenge.com/" target="_blank" rel="noopener">VORN Challenge<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></span></div>
           </div>
         </article>
 
@@ -397,7 +422,7 @@
           </div>
         </div>
         <div class="ctrl">
-          <div class="pill"><button type="button" id="prev" aria-label="前の作品へ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="pause" aria-label="スクロールを一時停止"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button><button type="button" id="next" aria-label="次の作品へ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+          <div class="pill"><button type="button" id="prev" aria-label="前の作品へ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" id="pause" aria-label="スクロールを一時停止"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button><button type="button" id="next" aria-label="次の作品へ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
           <span class="lbl">More to come...</span>
         </div>
       </div>
@@ -408,16 +433,12 @@
 <!-- ════════════ CONTACT ════════════ -->
 <section id="contact" class="in contact">
   <div class="mega-row"><h2 class="mega">Contact</h2><div class="jp"><span class="vj">お問い合わせ</span><span class="no">05</span></div></div>
-  <div class="stage">
-  <div class="ticker tk1" aria-hidden="true"><div>Contact me — Contact me — Contact me — Contact me — Contact me — Contact me — Contact me — Contact me — </div></div>
-  <div class="ticker rev tk2" aria-hidden="true"><div>Contact me — Contact me — Contact me — Contact me — Contact me — Contact me — Contact me — Contact me — </div></div>
-  <div class="box">
-    <div class="links">
-      <a class="btn" href="mailto:tatsuta.yoshihisa.ub2@naist.ac.jp">tatsuta.yoshihisa.ub2@naist.ac.jp<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <a class="btn" href="https://github.com/yoooch0614" target="_blank" rel="noopener">GitHub<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+  <div class="reach">
+    <div class="rows">
+      <a class="row" href="mailto:tatsuta.yoshihisa.ub2@naist.ac.jp"><span class="lbl">Mail</span><span class="val">tatsuta.yoshihisa.ub2@naist.ac.jp</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+      <a class="row" href="https://github.com/yoooch0614" target="_blank" rel="noopener"><span class="lbl">GitHub</span><span class="val">@yoooch0614</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
     </div>
     <p class="vt2">お気軽に<br>ご連絡ください。</p>
-  </div>
   </div>
   <footer>
     <span>© 2026 Yoshihisa Tatsuta</span>
