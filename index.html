@@ -103,7 +103,7 @@
   .dark .lbl,.dark .priv{ color:#a8a8a8; }
   .dark .list>*{ border-bottom-color:rgba(245,245,245,.18); }
   .bg-half{ position:absolute; width:420px; height:210px; left:-60px; bottom:0; border-radius:210px 210px 0 0; background:var(--accent); opacity:.9; }
-  .dark .z{ position:relative; z-index:1; }
+  .dark .z{ position:relative; } /* no z-index: the link row must blend with the half-circle */
   .proj{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; padding:40px 0; }
   .media{ aspect-ratio:16/10; background:#fff; position:relative; overflow:hidden; }
   .media video,.media img{ width:100%; height:100%; object-fit:cover; display:block; }
@@ -121,7 +121,9 @@
   .sr .res{ font-size:15px; font-weight:700; }
   .sr .tech{ font-family:Karla,sans-serif; font-size:13px; letter-spacing:.02em; }
   .sr .note{ display:block; margin-top:4px; font-family:"Zen Kaku Gothic New",sans-serif; font-size:12px; opacity:.6; }
-  .foot>.tg+*{ margin-left:auto; }
+  .foot>.tg+*{ margin-left:auto; justify-content:flex-end; }
+  /* colors invert pixel by pixel where the links pass over the pink half-circle */
+  #works .foot{ mix-blend-mode:difference; }
   .tg{ display:inline-flex; align-items:center; gap:12px; padding:9px 12px 9px 16px; border:1.5px solid currentColor; background:transparent; color:inherit; cursor:pointer; font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em; transition:background .3s; }
   .tg:hover,.tg:focus-visible{ background:var(--accent); border-color:var(--accent); color:var(--ink); }
   .tg i{ position:relative; width:14px; height:14px; }
@@ -191,6 +193,7 @@
 
   @media (max-width:1100px){
     .proj{ grid-template-columns:minmax(0,1fr); gap:24px; }
+    .proj[data-reveal]{ padding-top:48px; padding-bottom:48px; } /* beats the mobile .in padding reset */
   }
   @media (max-width:900px){
     .side{ flex:1 1 100%; position:static; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:20px; }
@@ -331,7 +334,7 @@
             <div class="meta"><span>Award <b>協賛企業賞（パワーソリューションズ賞）</b></span><span class="en">2026</span></div>
             <div class="spec"><div class="sr"><span class="k">結果</span><span class="res">学生AIピッチコンテストVORN Challenge 2026（デジタル庁・文部科学省・経済産業省 後援）で，応募68件の中から協賛企業賞を受賞した．</span></div><div class="sr"><span class="k">技術</span><span class="tech">Business Pitch · AI · Big Five · ヒアリング調査 · アンケート調査 · プロトタイピング</span></div></div>
             <div class="more" id="more-04" hidden><div class="sr"><span class="k">背景</span><span>共働き家庭が増え，子どもの個性や得意不得意，接し方を知りたい親が多いと考えた</span></div><div class="sr"><span class="k">課題</span><span>大人向けの診断は子どもが答えるには難しく，子ども向けの診断アプリは親が答えるため，親が気づいていない個性が反映されない</span></div><div class="sr"><span class="k">提案</span><span>絵本のミッションに取り組む様子から下位特性をAIで読み取り，ビッグファイブに基づくアルゴリズムで個性や傾向，接し方，合う習い事まで提案する絵本アプリ「すきのたね」</span></div><div class="sr"><span class="k">担当</span><span>チームマネジメント，アプリの実装補佐，撮影，イメージ動画とホームページの制作，本番のプレゼン</span></div><div class="sr"><span class="k">工夫</span><span>保育園4園・習い事30教室での聞き取りと保護者86人へのアンケートでニーズを確かめ，審査する側に価値が伝わるよう見せ方を磨いた</span></div></div>
-            <div class="foot"><button type="button" class="tg" aria-expanded="false" aria-controls="more-04"><span class="t-open">詳しく見る</span><span class="t-close">閉じる</span><i aria-hidden="true"></i></button><span style="display:flex;flex-wrap:wrap;gap:0 20px"><a class="btn" href="https://x.com/vorn_press/status/2125138523204604235" target="_blank" rel="noopener">受賞の発表<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a><a class="btn" href="https://vorn-challenge.com/" target="_blank" rel="noopener">VORN Challenge<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></span></div>
+            <div class="foot"><button type="button" class="tg" aria-expanded="false" aria-controls="more-04"><span class="t-open">詳しく見る</span><span class="t-close">閉じる</span><i aria-hidden="true"></i></button><span style="display:flex;flex-wrap:wrap;gap:0 20px"><a class="btn" href="https://vorn-challenge.com/" target="_blank" rel="noopener">VORN Challenge<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a><a class="btn" href="https://yoooch0614.github.io/geiot_prototype/" target="_blank" rel="noopener">すきのたね<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></span></div>
           </div>
         </article>
 
